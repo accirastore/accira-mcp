@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "store.accira/accira-mcp",
+  "description": "Browse the Accira catalog and buy digital goods with your own API key, inside per-order and daily limits.",
+  "status": "active",
+  "websiteUrl": "https://accira.store/developers/mcp",
+  "repository": { "url": "https://github.com/accirastore/accira-mcp", "source": "github" },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "accira-mcp",
+      "version": "0.1.1",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "ACCIRA_API_KEY",
+          "description": "Your Accira API key (ak_ followed by 32 hex characters). Create it in the Accira cabinet under API keys and set its access level and limits there.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "ACCIRA_BASE_URL",
+          "description": "Accira base URL.",
+          "isRequired": false,
+          "default": "https://accira.store"
+        },
+        {
+          "name": "ACCIRA_LANG",
+          "description": "Language of API messages: ru, en, zh, es, pt, de, fr, tr, ja, vi, id, ar or th.",
+          "isRequired": false,
+          "default": "en"
+        }
+      ]
+    }
+  ]
+}

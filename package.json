@@ -1,0 +1,52 @@
+{
+  "name": "accira-mcp",
+  "version": "0.1.1",
+  "description": "MCP server for Accira (accira.store): lets an AI agent browse the catalog and buy digital goods with your own API key, inside the spending limits you set.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://accira.store/developers/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/accirastore/accira-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "accira",
+    "marketplace",
+    "digital-goods"
+  ],
+  "bin": {
+    "accira-mcp": "dist/index.js"
+  },
+  "main": "dist/server.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build",
+    "test": "node --import tsx --test test/*.test.ts",
+    "start": "node dist/index.js"
+  },
+  "mcpName": "store.accira/accira-mcp",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "bugs": {
+    "url": "https://github.com/accirastore/accira-mcp/issues"
+  }
+}
